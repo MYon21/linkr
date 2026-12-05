@@ -21,6 +21,8 @@ npm i
 npm run dev
 ```
 
+Linkr's secret-message setup, threat model, and deployment limits are in `docs/SETUP.md`.
+
 ## Built with
 
 - TanStack Start

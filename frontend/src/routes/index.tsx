@@ -6,16 +6,15 @@ import { LinkrLanding } from "../../frontend/LinkrLanding";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Linkr — One link. All your worlds. Connected." },
+      { title: "Linkr — One message. One link. One read. Gone." },
       {
         name: "description",
-        content:
-          "Create a customizable Linkr hub for your content, business, brand, and community — all in one place.",
+        content: "Share a private message through an encrypted, single-use link. After it is revealed, it cannot be retrieved again.",
       },
-      { property: "og:title", content: "Linkr — One link. All your worlds. Connected." },
+      { property: "og:title", content: "Linkr — One message. One link. One read. Gone." },
       {
         property: "og:description",
-        content: "One link for your content, business, brand, and community.",
+        content: "Encrypted, single-use messages. The decryption key never goes to the server.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -32,4 +32,4 @@ use the editor.
 ## Frontend structure
 - Keep the landing page and its presentation-only interactions in `frontend/`, imported by the index route; this honors the requested folder while preserving the supported TanStack React application.
 - Define Linkr visual styles and motion in `src/styles.css` and use shared Button variants; this keeps the landing page consistent and theme-aware.
-- Keep the one-time-message demo in memory and label it as a preview; the requested landing page must not imply real secure sharing exists.
+- Real one-time messages are encrypted in the browser and stored as ciphertext. Do not put plaintext or decryption keys in logs, localStorage, or error reports.

@@ -1,214 +1,133 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type PointerEvent } from "react";
-import {
-  ArrowRight,
-  BarChart3,
-  Calendar,
-  Check,
-  Folder,
-  Layers,
-  Link2,
-  Menu,
-  Palette,
-  Play,
-  Puzzle,
-  Rocket,
-  Share2,
-  Shield,
-  ShoppingBag,
-  Users,
-  X,
-  Youtube,
-  Zap,
-} from "lucide-react";
-
-const nav = [
-  { href: "#home", id: "home", label: "Home" },
-  { href: "#features", id: "features", label: "Features" },
-  { href: "#use-cases", id: "use-cases", label: "Use Cases" },
-  { href: "#templates", id: "templates", label: "Templates" },
-  { href: "#pricing", id: "pricing", label: "Pricing" },
-] as const;
-
-const phoneLinks = [
-  { icon: Youtube, label: "My YouTube Channel", tone: "yt" },
-  { icon: ShoppingBag, label: "My Store", tone: "store" },
-  { icon: Calendar, label: "Book a Call", tone: "call" },
-  { icon: Folder, label: "My Resources", tone: "files" },
-] as const;
-
-const stats = [
-  { icon: Users, value: "500K+", label: "Active Users" },
-  { icon: Link2, value: "10M+", label: "Links Shared" },
-  { icon: Shield, value: "99.9%", label: "Uptime" },
-  { icon: Rocket, value: "150+", label: "Integrations" },
-] as const;
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { EyeOff, KeyRound, Link2, LockKeyhole, Timer, Undo2 } from "lucide-react";
+import { SecretNav } from "../src/secret/SecretNav";
+import { SecurityTrustBar, SpatialHero } from "../src/secret/hero/SpatialHero";
 
 const features = [
   {
-    icon: Layers,
-    title: "Custom Link Hub",
-    text: "A single, stunning page for all your important links.",
-    more: "The phone above is the hub. Open a link to try the sample.",
+    icon: LockKeyhole,
+    title: "Encrypted Messages",
+    text: "AES-256-GCM runs in your browser. The server receives ciphertext.",
   },
   {
-    icon: BarChart3,
-    title: "Real-Time Analytics",
-    text: "See what's working with powerful, visual insights.",
-    more: "Watch Demo walks the four links so you can see a tap path.",
+    icon: Link2,
+    title: "Self-Destructing Links",
+    text: "One successful reveal deletes the stored payload. The next request gets nothing.",
   },
   {
-    icon: Palette,
-    title: "Full Customization",
-    text: "Themes, colors, layouts and your brand — your way.",
-    more: "Neon, Midnight, and Lime restyle the phone immediately.",
+    icon: KeyRound,
+    title: "Password Protection",
+    text: "An optional password is mixed into the key. The password is not stored.",
   },
   {
-    icon: Puzzle,
-    title: "Integrations",
-    text: "Connect your favorite tools and grow faster.",
-    more: "Share Anywhere copies a sample link you can paste anywhere.",
+    icon: Timer,
+    title: "Automatic Expiration",
+    text: "Unread messages stop working at the time you choose, even before cleanup runs.",
   },
-] as const;
+  {
+    icon: EyeOff,
+    title: "Account-Free Access",
+    text: "Basic messages do not need an account, and Linkr does not ask who you are.",
+  },
+  {
+    icon: Undo2,
+    title: "Sender-Controlled Revocation",
+    text: "A separate secret lets you destroy a message that has not been read yet.",
+  },
+];
 
-const cases = [
-  {
-    title: "Creators",
-    text: "Point every video, drop, and community post at one home.",
-    template: "neon",
-  },
-  {
-    title: "Businesses",
-    text: "Put the store, booking link, and offer in front of every visitor.",
-    template: "midnight",
-  },
-  {
-    title: "Brands",
-    text: "Keep the look, the links, and the campaign in one place.",
-    template: "lime",
-  },
-] as const;
+const drift = ["a8f3", "91ab", "c21e", "77d0", "••••", "#····", "gcm", "1×", "0x7e", "gone", "nonce", "····"];
 
-const slots = ["Tue 10:00", "Tue 14:30", "Wed 09:00"] as const;
-const resources = ["Brand kit", "Rate card", "Press photos"] as const;
-
-const motionOk = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function trackPointer(event: PointerEvent<HTMLElement>, xName: string, yName: string) {
-  if (event.pointerType !== "mouse" || !motionOk()) return;
-  const rect = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty(
-    xName,
-    String((event.clientX - rect.left) / rect.width - 0.5),
-  );
-  event.currentTarget.style.setProperty(
-    yName,
-    String((event.clientY - rect.top) / rect.height - 0.5),
-  );
+function reducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-const templates = [
-  { id: "neon", name: "Neon", swatch: "swatch-neon" },
-  { id: "midnight", name: "Midnight", swatch: "swatch-midnight" },
-  { id: "lime", name: "Lime", swatch: "swatch-lime" },
-] as const;
+function magnet(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse" || reducedMotion()) return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - (rect.left + rect.width / 2)) * 0.18;
+  const y = (event.clientY - (rect.top + rect.height / 2)) * 0.22;
+  event.currentTarget.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+}
 
-const plans = [
-  { name: "Free", detail: "One hub, your links, a public page.", cta: "Start free" },
-  { name: "Pro", detail: "Themes, analytics, and a custom look.", cta: "Go Pro" },
-  { name: "Brand", detail: "Integrations and room for a team.", cta: "For brands" },
-] as const;
+function tiltCard(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse" || reducedMotion()) return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  const px = (event.clientX - rect.left) / rect.width - 0.5;
+  const py = (event.clientY - rect.top) / rect.height - 0.5;
+  event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  event.currentTarget.style.transform = `perspective(800px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg)`;
+}
 
-type Panel = "start" | "login" | null;
+const faqs = [
+  [
+    "Can anyone read my message?",
+    "Anyone who has the full link can try to reveal it. The server stores ciphertext only. The decryption key is the URL fragment and is not sent to Linkr. A password, if you set one, is also required. Linkr cannot stop a person you send the link to from reading it, forwarding it, or photographing it.",
+  ],
+  [
+    "What happens after a message is revealed?",
+    "The server deletes the ciphertext as part of that retrieval. A later request does not receive the payload.",
+  ],
+  [
+    "Can I recover a destroyed message?",
+    "No. Linkr does not keep the plaintext or the decryption key. The ciphertext is removed when the message is read, revoked, or expires.",
+  ],
+  [
+    "What if the recipient never opens the link?",
+    "It expires and becomes unreadable. The default is 24 hours. Merely receiving or previewing the link does not reveal it.",
+  ],
+  [
+    "Can someone take a screenshot?",
+    "Yes. Linkr cannot prevent screenshots, copies, forwarding, or a person remembering what they read.",
+  ],
+  [
+    "Can I cancel a message?",
+    "Yes, with the separate revocation link, and only if it has not been read. If you lose that link, Linkr cannot cancel the message for you.",
+  ],
+  [
+    "Does Linkr store my encryption key?",
+    "No. The key stays in the URL fragment. It is not included in the request the browser sends to the server.",
+  ],
+  [
+    "Can someone forward my link?",
+    "Yes. The first person who reveals the full link, and the password if there is one, receives the message. After that, the link is dead.",
+  ],
+  [
+    "What happens if a network connection fails?",
+    "If the connection drops after the server has deleted the ciphertext but before your browser receives it, the message is gone and cannot be fetched again. That is a limit of single-use retrieval.",
+  ],
+];
 
 export function LinkrLanding() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [panel, setPanel] = useState<Panel>(null);
-  const [hubName, setHubName] = useState("");
-  const [hubReady, setHubReady] = useState("");
-  const [loginNote, setLoginNote] = useState("");
-  const [activeLink, setActiveLink] = useState(0);
-  const [template, setTemplate] = useState<(typeof templates)[number]["id"]>("neon");
-  const [playing, setPlaying] = useState(false);
-  const [inspect, setInspect] = useState(false);
-  const [videoOn, setVideoOn] = useState(false);
-  const [inBag, setInBag] = useState(false);
-  const [slot, setSlot] = useState("");
-  const [savedFiles, setSavedFiles] = useState<string[]>([]);
-  const [copied, setCopied] = useState(false);
-  const [section, setSection] = useState("home");
-  const [openFeature, setOpenFeature] = useState<number | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
-  const formId = useId();
-
-  const scrollToId = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto" });
-  };
-
-  const openPanel = (next: Exclude<Panel, null>) => {
-    setPanel(next);
-    setHubReady("");
-    setLoginNote("");
-    setMenuOpen(false);
-    dialogRef.current?.showModal();
-  };
-
-  const closePanel = () => {
-    dialogRef.current?.close();
-    setPanel(null);
-  };
+  const [demoStart, setDemoStart] = useState(0);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const nodes = nav
-      .map((item) => document.getElementById(item.id))
-      .filter((node): node is HTMLElement => Boolean(node));
-    const ratios = new Map<string, number>();
+    const root = pageRef.current;
+    if (!root || reducedMotion()) return;
+    root.classList.add("linkr-motion");
+    const nodes = root.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+          if (entry.isIntersecting) entry.target.classList.add("is-in");
         }
-        const next = [...ratios.entries()].sort((a, b) => b[1] - a[1])[0];
-        if (next && next[1] > 0) setSection(next[0]);
       },
-      { rootMargin: "-20% 0px -50% 0px", threshold: [0, 0.25, 0.6] },
+      { threshold: 0.18 },
     );
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!playing) return;
-    const id = window.setInterval(
-      () => setActiveLink((current) => (current + 1) % phoneLinks.length),
-      900,
-    );
-    const stop = window.setTimeout(() => setPlaying(false), 4200);
-    setInspect(false);
-    return () => {
-      window.clearInterval(id);
-      window.clearTimeout(stop);
-    };
-  }, [playing]);
-
-  const onStart = (event: FormEvent) => {
-    event.preventDefault();
-    const slug = hubName
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "")
-      .slice(0, 24);
-    if (!slug) return;
-    setHubReady(`linkr.app/${slug}`);
+  const move = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTilt({
+      x: (event.clientX - rect.left) / rect.width - 0.5,
+      y: (event.clientY - rect.top) / rect.height - 0.5,
+    });
   };
 
   return (
@@ -216,455 +135,158 @@ export function LinkrLanding() {
       className="linkr-page"
       id="top"
       ref={pageRef}
-      onPointerMove={(event) => {
-        const page = pageRef.current;
-        if (!page || event.pointerType !== "mouse" || !motionOk()) return;
-        const rect = page.getBoundingClientRect();
-        page.style.setProperty("--sx", `${event.clientX - rect.left}px`);
-        page.style.setProperty("--sy", `${event.clientY - rect.top}px`);
-        page.classList.add("is-tracking");
-      }}
-      onPointerLeave={() => pageRef.current?.classList.remove("is-tracking")}
+      onPointerMove={move}
+      onPointerLeave={() => setTilt({ x: 0, y: 0 })}
+      style={{ ["--gx" as string]: tilt.x, ["--gy" as string]: tilt.y }}
     >
-      <div className="hub-glow" aria-hidden="true" />
-      <div className="hub-spot" aria-hidden="true" />
-      <header className="hub-nav">
-        <a className="hub-logo" href="#top" aria-label="Linkr home">
-          <Link2 />
-          Linkr
-        </a>
-        <nav className="hub-links" aria-label="Main navigation">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={section === item.id ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </a>
+      <div className="message-field" aria-hidden="true">
+        <ul className="cipher-drift">
+          {drift.map((token) => (
+            <li key={token}>{token}</li>
           ))}
-        </nav>
-        <div className="hub-actions">
-          <button type="button" className="btn-ghost" onClick={() => openPanel("login")}>
-            Log In
-          </button>
-          <button type="button" className="btn-lime" onClick={() => openPanel("start")}>
-            Get Started Free <ArrowRight />
-          </button>
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="hub-menu"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X /> : <Menu />}
-            <span>{menuOpen ? "Close" : "Menu"}</span>
-          </button>
-        </div>
-        {menuOpen ? (
-          <div className="hub-menu" id="hub-menu">
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                aria-current={section === item.id ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
-            <button type="button" onClick={() => openPanel("login")}>
-              Log In
-            </button>
-            <button type="button" className="btn-lime" onClick={() => openPanel("start")}>
-              Get Started Free <ArrowRight />
-            </button>
-          </div>
-        ) : null}
-      </header>
-
+        </ul>
+      </div>
+      <div className="secret-glow" aria-hidden="true" />
+      <SecretNav />
       <main>
-        <section className="hub-hero" id="home" aria-labelledby="hub-title">
-          <div className="hub-copy">
-            <p className="hub-kicker">
-              <Zap /> The next generation link hub
+        <section className="hero">
+          <div className="hero-copy">
+            <p className="message-ghost" aria-hidden="true">
+              <span>One Message.</span>
+              <span>One Link.</span>
+              <span>One Read.</span>
+              <span>Gone.</span>
             </p>
-            <h1 id="hub-title">
-              One Link.
-              <span>All Your Worlds.</span>
-              <strong>Connected.</strong>
+            <p className="eyebrow">The next dimension of private communication</p>
+            <h1>
+              One Message.
+              <span>One Link.</span>
+              <span>One Read.</span>
+              <strong className="gone-line">Gone.</strong>
             </h1>
-            <p className="hub-lede">
-              Create a powerful, customizable link hub for your content, business, brand and
-              community — all in one place.
+            <p className="lede">
+              Share private messages through encrypted, single-use links designed to disappear after
+              retrieval.
             </p>
-            <div className="hub-cta">
-              <button type="button" className="btn-lime" onClick={() => openPanel("start")}>
-                Get Started Free <ArrowRight />
-              </button>
+            <div className="row-actions">
               <a
-                className="btn-demo"
-                href="#demo"
-                aria-pressed={playing}
-                onClick={() => setPlaying((on) => !on)}
+                className="btn-lime"
+                href="/create"
+                onPointerMove={magnet}
+                onPointerLeave={(event) => {
+                  event.currentTarget.style.transform = "";
+                }}
               >
-                <Play /> {playing ? "Stop Demo" : "Watch Demo"}
+                Create a Secret →
               </a>
+              <button
+                type="button"
+                className="btn-ghost"
+                onPointerMove={magnet}
+                onPointerLeave={(event) => {
+                  event.currentTarget.style.transform = "";
+                }}
+                onClick={() => setDemoStart((value) => value + 1)}
+              >
+                Experience the Demo
+              </button>
             </div>
-            <ul className="hub-checks">
-              <li>
-                <Check /> Free to start
-              </li>
-              <li>
-                <Check /> No credit card required
-              </li>
-              <li>
-                <Check /> Set up in minutes
-              </li>
-            </ul>
           </div>
-
-          <div
-            className="stage"
-            id="demo"
-            onPointerMove={(event) => trackPointer(event, "--px", "--py")}
-            onPointerLeave={(event) => {
-              event.currentTarget.style.setProperty("--px", "0");
-              event.currentTarget.style.setProperty("--py", "0");
-            }}
-          >
-            <div className="globe" aria-hidden="true" />
-            <div className="orbit orbit-a" aria-hidden="true" />
-            <div className="orbit orbit-b" aria-hidden="true" />
-            <article
-              className={`phone theme-${template}${inspect ? " has-sheet" : ""}`}
-              aria-label="Sample Linkr hub on a phone"
-            >
-              <div className="phone-bar">
-                <Link2 /> Linkr
-              </div>
-              <div className="avatar" aria-hidden="true">
-                <svg viewBox="0 0 80 80">
-                  <defs>
-                    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor="#8d5a3c" />
-                      <stop offset="1" stopColor="#5c3a28" />
-                    </linearGradient>
-                  </defs>
-                  <circle cx="40" cy="40" r="40" fill="#1a1030" />
-                  <circle cx="40" cy="34" r="16" fill="url(#skin)" />
-                  <path d="M18 72c4-14 14-20 22-20s18 6 22 20" fill="url(#skin)" />
-                  <rect x="24" y="30" width="32" height="10" rx="4" fill="#111" />
-                  <rect x="26" y="32" width="12" height="6" rx="2" fill="#9cf" opacity="0.35" />
-                  <rect x="42" y="32" width="12" height="6" rx="2" fill="#9cf" opacity="0.35" />
-                </svg>
-              </div>
-              <p className="handle">
-                @marlonyon <Check />
-              </p>
-              <p className="role">Creator · Entrepreneur · Investor</p>
-              {inspect ? null : (
-              <ul>
-                {phoneLinks.map((item, index) => (
-                  <li key={item.label}>
-                    <button
-                      type="button"
-                      className={activeLink === index ? "is-hot" : ""}
-                      aria-expanded={inspect && activeLink === index}
-                      onClick={() => {
-                        setActiveLink(index);
-                        setInspect(true);
-                        setPlaying(false);
-                      }}
-                    >
-                      <span className={`link-ico ${item.tone}`}>
-                        <item.icon />
-                      </span>
-                      {item.label}
-                      <ArrowRight />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              )}
-              {inspect ? (
-                <div className="link-sheet" role="region" aria-label="Sample preview">
-                  <button type="button" className="sheet-back" onClick={() => setInspect(false)}>
-                    Back to links
-                  </button>
-                  <h3>{phoneLinks[activeLink].label}</h3>
-                  {activeLink === 0 ? (
-                    <div className={videoOn ? "is-playing" : ""}>
-                      <div className="sample-bar" aria-hidden="true">
-                        <span />
-                      </div>
-                      <button type="button" onClick={() => setVideoOn((on) => !on)}>
-                        {videoOn ? "Pause sample" : "Play sample"}
-                      </button>
-                    </div>
-                  ) : null}
-                  {activeLink === 1 ? (
-                    <div>
-                      <p>Neon tee · sample</p>
-                      <button type="button" onClick={() => setInBag((on) => !on)}>
-                        {inBag ? "Remove sample item" : "Add sample item"}
-                      </button>
-                      {inBag ? <p className="form-note">Added on this page</p> : null}
-                    </div>
-                  ) : null}
-                  {activeLink === 2 ? (
-                    <div className="slot-row">
-                      {slots.map((item) => (
-                        <button
-                          key={item}
-                          type="button"
-                          aria-pressed={slot === item}
-                          onClick={() => setSlot(item)}
-                        >
-                          {item}
-                        </button>
-                      ))}
-                      {slot ? <p className="form-note">{slot} held on this page only.</p> : null}
-                    </div>
-                  ) : null}
-                  {activeLink === 3 ? (
-                    <ul className="file-list">
-                      {resources.map((file) => (
-                        <li key={file}>
-                          <label>
-                            <input
-                              type="checkbox"
-                              checked={savedFiles.includes(file)}
-                              onChange={() =>
-                                setSavedFiles((current) =>
-                                  current.includes(file)
-                                    ? current.filter((item) => item !== file)
-                                    : [...current, file],
-                                )
-                              }
-                            />
-                            {file}
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
-              ) : null}
-            </article>
-            <div className="pedestal" aria-hidden="true" />
-            <button
-              type="button"
-              className="float-card card-build"
-              onClick={() => openPanel("start")}
-            >
-              <Link2 /> Build Your Hub
-            </button>
-            <button
-              type="button"
-              className="float-card card-track"
-              onClick={() => {
-                setOpenFeature(1);
-                scrollToId("features");
-              }}
-            >
-              <BarChart3 /> Track Performance
-            </button>
-            <button
-              type="button"
-              className="float-card card-grow"
-              onClick={() => scrollToId("use-cases")}
-            >
-              <Users /> Grow Your Audience
-            </button>
-            <button
-              type="button"
-              className="float-card card-share"
-              onClick={async () => {
-                const link = "linkr.app/marlonyon";
-                try {
-                  await navigator.clipboard.writeText(link);
-                } catch {
-                  // The button still confirms the sample link when the clipboard is blocked.
-                }
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 2200);
-              }}
-            >
-              <Share2 /> {copied ? "Copied" : "Share Anywhere"}
-            </button>
-          </div>
+          <SpatialHero startToken={demoStart} />
         </section>
 
-        <section className="stat-bar" aria-label="Platform figures from the product concept">
-          {stats.map((item) => (
-            <div key={item.label}>
-              <item.icon />
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-            </div>
-          ))}
-        </section>
+        <SecurityTrustBar />
 
-        <section className="feature-block" id="features" aria-labelledby="feature-title">
-          <div className="feature-head">
-            <h2 id="feature-title">
-              Powerful Features for
-              <span>Creators, Businesses and Brands.</span>
-            </h2>
-            <p>
-              Everything you need to organize, share and grow your online presence in one powerful
-              platform.
-            </p>
+        <section className="band reveal" id="features" aria-labelledby="feature-title">
+          <div className="band-head">
+            <h2 id="feature-title">Built for messages that should not linger.</h2>
+            <p>Encryption, a single read, and a timer. The server stores ciphertext only.</p>
           </div>
-          <div className="feature-grid">
-            {features.map((feature, index) => (
+          <div className="card-grid">
+            {features.map((feature) => (
               <article
                 key={feature.title}
-                className="feature-card"
-                onPointerMove={(event) => {
-                  if (event.pointerType !== "mouse") return;
-                  const rect = event.currentTarget.getBoundingClientRect();
-                  event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-                  event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+                onPointerMove={tiltCard}
+                onPointerLeave={(event) => {
+                  event.currentTarget.style.transform = "";
                 }}
               >
                 <feature.icon />
                 <h3>{feature.title}</h3>
                 <p>{feature.text}</p>
-                {openFeature === index ? <p className="feature-more">{feature.more}</p> : null}
-                <button
-                  type="button"
-                  aria-expanded={openFeature === index}
-                  onClick={() => setOpenFeature((current) => (current === index ? null : index))}
-                >
-                  {openFeature === index ? "Hide detail" : "Show detail"}
-                </button>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="band" id="use-cases" aria-labelledby="cases-title">
-          <h2 id="cases-title">One hub. Three kinds of worlds.</h2>
-          <div className="case-grid">
-            {cases.map((item) => (
-              <article key={item.title} className="case-card">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <button
-                  type="button"
-                  aria-pressed={template === item.template}
-                  onClick={() => {
-                    setTemplate(item.template);
-                    scrollToId("demo");
-                  }}
-                >
-                  Use {item.title}
-                </button>
-              </article>
+        <section className="band reveal" id="how" aria-labelledby="how-title">
+          <h2 id="how-title">Three steps. Then it is gone.</h2>
+          <ol className="steps">
+            <li>
+              <span>01</span>
+              <h3>Write it</h3>
+              <p>Type your private message.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <h3>Share it</h3>
+              <p>Generate and send your secure link.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <h3>Watch it disappear</h3>
+              <p>The recipient retrieves the message, and the link becomes unusable.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section className="band reveal" id="security" aria-labelledby="security-title">
+          <h2 id="security-title">The key never sits in storage.</h2>
+          <div className="flow">
+            <article>
+              <h3>Sender browser</h3>
+              <p>Creates the key, encrypts the text, and keeps the key in the link fragment.</p>
+            </article>
+            <span aria-hidden="true">→</span>
+            <article>
+              <h3>Encrypted storage</h3>
+              <p>Holds ciphertext, a nonce, and an expiration. It cannot read the message.</p>
+            </article>
+            <span aria-hidden="true">→</span>
+            <article>
+              <h3>Recipient browser</h3>
+              <p>Asks to reveal, receives the ciphertext once, and decrypts it locally.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="band reveal" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Straight answers.</h2>
+          <div className="faq">
+            {faqs.map(([question, answer]) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
             ))}
           </div>
         </section>
 
-        <section className="band" id="templates" aria-labelledby="template-title">
-          <h2 id="template-title">Start from a template.</h2>
-          <div className="template-row" role="listbox" aria-label="Hub templates">
-            {templates.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                role="option"
-                aria-selected={template === item.id}
-                className={template === item.id ? "is-selected" : ""}
-                onClick={() => setTemplate(item.id)}
-              >
-                <span className={item.swatch} />
-                {item.name}
-              </button>
-            ))}
-          </div>
-          <p className="template-note">Choosing a template restyles the sample phone above.</p>
-        </section>
-
-        <section className="band" id="pricing" aria-labelledby="pricing-title">
-          <h2 id="pricing-title">Start free. Grow when you want.</h2>
-          <div className="plan-grid">
-            {plans.map((plan) => (
-              <article key={plan.name}>
-                <h3>{plan.name}</h3>
-                <p>{plan.detail}</p>
-                <button type="button" className="btn-lime" onClick={() => openPanel("start")}>
-                  {plan.cta} <ArrowRight />
-                </button>
-              </article>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <footer className="hub-footer">
-        <a className="hub-logo" href="#top">
-          <Link2 /> Linkr
-        </a>
-        <nav aria-label="Footer">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <p>One link for every world you share.</p>
-      </footer>
-
-      <dialog
-        ref={dialogRef}
-        className="hub-dialog"
-        aria-labelledby="panel-title"
-        onClose={() => setPanel(null)}
-      >
-        <button type="button" className="dialog-x" onClick={closePanel} aria-label="Close dialog">
-          <X />
-        </button>
-        {panel === "login" ? (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              setLoginNote("Sign-in is not connected on this preview.");
+        <section className="closer reveal">
+          <h2>Some things are meant to disappear.</h2>
+          <p>Create your private message with Linkr.</p>
+          <a
+            className="btn-lime"
+            href="/create"
+            onPointerMove={magnet}
+            onPointerLeave={(event) => {
+              event.currentTarget.style.transform = "";
             }}
           >
-            <h2 id="panel-title">Log in</h2>
-            <label htmlFor={`${formId}-email`}>Email</label>
-            <input id={`${formId}-email`} type="email" required autoComplete="email" />
-            <label htmlFor={`${formId}-pass`}>Password</label>
-            <input id={`${formId}-pass`} type="password" required autoComplete="current-password" />
-            <button type="submit" className="btn-lime">
-              Log In <ArrowRight />
-            </button>
-            {loginNote ? <p className="form-note">{loginNote}</p> : null}
-          </form>
-        ) : (
-          <form onSubmit={onStart}>
-            <h2 id="panel-title">Get started free</h2>
-            <p>Name the hub. This preview only builds the link on this page.</p>
-            <label htmlFor={`${formId}-hub`}>Hub name</label>
-            <input
-              id={`${formId}-hub`}
-              value={hubName}
-              onChange={(event) => setHubName(event.target.value)}
-              required
-              maxLength={24}
-              placeholder="marlonyon"
-            />
-            <button type="submit" className="btn-lime">
-              Create preview <ArrowRight />
-            </button>
-            {hubReady ? <p className="form-note">Preview link: {hubReady}</p> : null}
-          </form>
-        )}
-      </dialog>
+            Create Your Secret
+          </a>
+        </section>
+      </main>
     </div>
   );
 }

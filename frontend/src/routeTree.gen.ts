@@ -10,33 +10,113 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CreateRouteImport } from './routes/create'
+import { Route as ApiMessagesRouteImport } from './routes/api/messages'
+import { Route as MIdRouteImport } from './routes/m/$id'
+import { Route as RevokeIdRouteImport } from './routes/revoke/$id'
+import { Route as ApiMessagesIdRouteImport } from './routes/api/messages/$id'
+import { Route as ApiMessagesIdRevokeRouteImport } from './routes/api/messages/$id/revoke'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CreateRoute = CreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMessagesRoute = ApiMessagesRouteImport.update({
+  id: '/api/messages',
+  path: '/api/messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MIdRoute = MIdRouteImport.update({
+  id: '/m/$id',
+  path: '/m/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevokeIdRoute = RevokeIdRouteImport.update({
+  id: '/revoke/$id',
+  path: '/revoke/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMessagesIdRoute = ApiMessagesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiMessagesRoute,
+} as any)
+const ApiMessagesIdRevokeRoute = ApiMessagesIdRevokeRouteImport.update({
+  id: '/revoke',
+  path: '/revoke',
+  getParentRoute: () => ApiMessagesIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/create': typeof CreateRoute
+  '/api/messages': typeof ApiMessagesRouteWithChildren
+  '/m/$id': typeof MIdRoute
+  '/revoke/$id': typeof RevokeIdRoute
+  '/api/messages/$id': typeof ApiMessagesIdRouteWithChildren
+  '/api/messages/$id/revoke': typeof ApiMessagesIdRevokeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/create': typeof CreateRoute
+  '/api/messages': typeof ApiMessagesRouteWithChildren
+  '/m/$id': typeof MIdRoute
+  '/revoke/$id': typeof RevokeIdRoute
+  '/api/messages/$id': typeof ApiMessagesIdRouteWithChildren
+  '/api/messages/$id/revoke': typeof ApiMessagesIdRevokeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/create': typeof CreateRoute
+  '/api/messages': typeof ApiMessagesRouteWithChildren
+  '/m/$id': typeof MIdRoute
+  '/revoke/$id': typeof RevokeIdRoute
+  '/api/messages/$id': typeof ApiMessagesIdRouteWithChildren
+  '/api/messages/$id/revoke': typeof ApiMessagesIdRevokeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/create'
+    | '/api/messages'
+    | '/m/$id'
+    | '/revoke/$id'
+    | '/api/messages/$id'
+    | '/api/messages/$id/revoke'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/create'
+    | '/api/messages'
+    | '/m/$id'
+    | '/revoke/$id'
+    | '/api/messages/$id'
+    | '/api/messages/$id/revoke'
+  id:
+    | '__root__'
+    | '/'
+    | '/create'
+    | '/api/messages'
+    | '/m/$id'
+    | '/revoke/$id'
+    | '/api/messages/$id'
+    | '/api/messages/$id/revoke'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CreateRoute: typeof CreateRoute
+  ApiMessagesRoute: typeof ApiMessagesRouteWithChildren
+  MIdRoute: typeof MIdRoute
+  RevokeIdRoute: typeof RevokeIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +128,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/messages': {
+      id: '/api/messages'
+      path: '/api/messages'
+      fullPath: '/api/messages'
+      preLoaderRoute: typeof ApiMessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/m/$id': {
+      id: '/m/$id'
+      path: '/m/$id'
+      fullPath: '/m/$id'
+      preLoaderRoute: typeof MIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revoke/$id': {
+      id: '/revoke/$id'
+      path: '/revoke/$id'
+      fullPath: '/revoke/$id'
+      preLoaderRoute: typeof RevokeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/messages/$id': {
+      id: '/api/messages/$id'
+      path: '/$id'
+      fullPath: '/api/messages/$id'
+      preLoaderRoute: typeof ApiMessagesIdRouteImport
+      parentRoute: typeof ApiMessagesRoute
+    }
+    '/api/messages/$id/revoke': {
+      id: '/api/messages/$id/revoke'
+      path: '/revoke'
+      fullPath: '/api/messages/$id/revoke'
+      preLoaderRoute: typeof ApiMessagesIdRevokeRouteImport
+      parentRoute: typeof ApiMessagesIdRoute
+    }
   }
 }
 
+interface ApiMessagesIdRouteChildren {
+  ApiMessagesIdRevokeRoute: typeof ApiMessagesIdRevokeRoute
+}
+
+const ApiMessagesIdRouteChildren: ApiMessagesIdRouteChildren = {
+  ApiMessagesIdRevokeRoute: ApiMessagesIdRevokeRoute,
+}
+
+const ApiMessagesIdRouteWithChildren = ApiMessagesIdRoute._addFileChildren(
+  ApiMessagesIdRouteChildren,
+)
+
+interface ApiMessagesRouteChildren {
+  ApiMessagesIdRoute: typeof ApiMessagesIdRouteWithChildren
+}
+
+const ApiMessagesRouteChildren: ApiMessagesRouteChildren = {
+  ApiMessagesIdRoute: ApiMessagesIdRouteWithChildren,
+}
+
+const ApiMessagesRouteWithChildren = ApiMessagesRoute._addFileChildren(
+  ApiMessagesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CreateRoute: CreateRoute,
+  ApiMessagesRoute: ApiMessagesRouteWithChildren,
+  MIdRoute: MIdRoute,
+  RevokeIdRoute: RevokeIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

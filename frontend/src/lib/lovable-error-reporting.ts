@@ -30,7 +30,7 @@ export function reportLovableError(error: unknown, context: Record<string, unkno
     error,
     {
       source: "react_error_boundary",
-      route: window.location.pathname,
+      route: window.location.pathname.replace(/\/(m|revoke|api\/messages)\/[^/]+/g, "/$1/[id]"),
       ...context,
     },
     {
