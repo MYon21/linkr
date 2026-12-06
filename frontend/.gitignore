@@ -8,9 +8,6 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-.data
-test-results
-playwright-report
 dist
 dist-ssr
 .output

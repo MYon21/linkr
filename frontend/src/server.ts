@@ -35,21 +35,6 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
-function withSecurityHeaders(request: Request, response: Response): Response {
-  const headers = new Headers(response.headers);
-  headers.set("referrer-policy", "no-referrer");
-  headers.set("x-content-type-options", "nosniff");
-  headers.set("x-frame-options", "DENY");
-  headers.set("permissions-policy", "camera=(), microphone=(), geolocation=(), payment=()");
-  headers.set("cross-origin-opener-policy", "same-origin");
-  const path = new URL(request.url).pathname;
-  if (path.startsWith("/api/") || path.startsWith("/m/") || path.startsWith("/revoke/")) {
-    headers.set("cache-control", "no-store");
-    headers.set("x-robots-tag", "noindex, nofollow");
-  }
-  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
-}
-
 function isH3SwallowedErrorBody(body: string): boolean {
   try {
     const payload = JSON.parse(body) as { unhandled?: unknown; message?: unknown };
@@ -67,8 +52,7 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      const secured = withSecurityHeaders(request, await normalizeCatastrophicSsrResponse(response));
-      return secured;
+      return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

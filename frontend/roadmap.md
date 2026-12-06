@@ -1,4 +1,11 @@
-# Linkr design refinement
-- [x] Refine the hero with a custom security illustration and stronger typography.
-- [x] Add an interactive, more detailed explanation within the existing how-it-works section.
-- [x] Improve the footer and verify the page across desktop and mobile.
+# Linkr V3 cinematic landing page
+- [x] Connect landing and secret screens with shared navigation, direct creation entry points, and return links; verified real creation, reveal, destruction and return home on desktop, plus mobile navigation.
+- [x] 3D hero scene: Earth, phone, platform, orbital trails (frontend/linkr/scene)
+- [x] Phone demo state machine + fragment effect
+- [x] Navigation, hero copy, floating cards, capabilities bar, feature grid, lower sections
+- [x] Responsive layouts, reduced motion
+- [x] Screenshot verification at 6 viewports + demo states
+- [x] Real message sharing: /create workspace, browser encryption, single-use links, expiry, reading countdown, destruction, cancel link
+- [ ] Still Earth image for devices without 3D support: the fallback currently shows the phone demo without the Earth.
+- [ ] Reading-time check after switching tabs: built on an absolute deadline and unit-tested, not exercised in a real backgrounded tab.
+- Decided: every "Create a Secret" button opens /create; the phone stays a labelled demonstration.
