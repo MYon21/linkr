@@ -18,7 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from .store import SecretStore, default_path
+from .store import SecretStore
 
 ID = r"^[A-Za-z0-9_-]{22}$"
 TOKEN = r"^[A-Za-z0-9_-]{43}$"
@@ -104,7 +104,7 @@ def _origins() -> list[str]:
 
 def create_app(store: SecretStore | None = None, limiter: RateLimiter | None = None) -> FastAPI:
     app = FastAPI(title="Linkr", docs_url=None, redoc_url=None, openapi_url=None)
-    app.state.store = store or SecretStore(default_path())
+    app.state.store = store or SecretStore()
     app.state.limiter = limiter or RateLimiter()
     allowed = set(_origins())
 

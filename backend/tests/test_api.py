@@ -1,6 +1,5 @@
 import base64
 import hashlib
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -25,8 +24,8 @@ IV = _b64(12, 5)
 
 
 @pytest.fixture()
-def client(tmp_path: Path):
-    store = SecretStore(tmp_path / "secrets.json")
+def client():
+    store = SecretStore()
     application = create_app(store)
     with TestClient(application) as test:
         yield test
