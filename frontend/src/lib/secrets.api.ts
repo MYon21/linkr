@@ -1,4 +1,7 @@
 // Browser calls to the FastAPI secret service. Payloads are already encrypted.
+// On Vercel these stay same-origin (`/api/v1/...`) and the public rewrite sends
+// them to the backend service. Do not point this at a build-time host: service
+// bindings are not available in the browser bundle.
 
 const base = String(import.meta.env["VITE_LINKR_API"] ?? "").replace(/\/$/, "");
 

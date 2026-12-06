@@ -89,6 +89,18 @@ def test_intent_header_is_required(client: TestClient):
     assert denied.status_code == 403
 
 
-def test_foreign_origin_is_rejected(client: TestClient):
+def test_foreign_origin_is_rejected(client: TestClient, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.delenv("VERCEL", raising=False)
     denied = client.post("/api/v1/secrets/peek", json={"id": ID}, headers={"x-linkr-intent": "peek", "origin": "https://evil.example"})
     assert denied.status_code == 403
+
+
+def test_vercel_deployment_origin_is_allowed(client: TestClient, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("VERCEL_URL", "linkr-abc.vercel.app")
+    allowed = client.post(
+        "/api/v1/secrets/peek",
+        json={"id": ID},
+        headers={"x-linkr-intent": "peek", "origin": "https://linkr-abc.vercel.app"},
+    )
+    assert allowed.status_code == 200

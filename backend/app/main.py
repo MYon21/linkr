@@ -72,11 +72,29 @@ class RateLimiter:
         return True
 
 
-def _origin_allowed(origin: str | None, allowed: set[str]) -> bool:
+def _origin_allowed(origin: str | None, allowed: set[str], request: Request) -> bool:
     if origin is None or origin in allowed:
         return True
     parsed = urlparse(origin)
-    return parsed.scheme in {"http", "https"} and parsed.hostname in {"localhost", "127.0.0.1"}
+    host = parsed.hostname
+    if parsed.scheme not in {"http", "https"} or not host:
+        return False
+    if host in {"localhost", "127.0.0.1"}:
+        return True
+    # Same-origin calls through the public /api rewrite. The browser's origin
+    # is the deployment host, not the internal service address.
+    if os.environ.get("VERCEL") == "1":
+        forwarded = (request.headers.get("x-forwarded-host") or "").split(",")[0].strip().split(":")[0]
+        deployed = {
+            os.environ.get("VERCEL_URL", ""),
+            os.environ.get("VERCEL_BRANCH_URL", ""),
+            os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", ""),
+            forwarded,
+        }
+        deployed.discard("")
+        if host in deployed:
+            return True
+    return False
 
 
 def _origins() -> list[str]:
@@ -101,7 +119,7 @@ def create_app(store: SecretStore | None = None, limiter: RateLimiter | None = N
     @app.middleware("http")
     async def quiet_headers(request: Request, call_next):
         origin = request.headers.get("origin")
-        if not _origin_allowed(origin, allowed):
+        if not _origin_allowed(origin, allowed, request):
             return JSONResponse({"ok": False, "reason": "failed"}, status_code=403)
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
