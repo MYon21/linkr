@@ -15,6 +15,7 @@ export type CreatedSecret = {
   viewSeconds: number;
   hasPassword: boolean;
   revokeToken: string | null;
+  browserOnly: boolean;
 };
 
 function SenderRecipientFields({ from, to, setFrom, setTo }: { from: string; to: string; setFrom: (v: string) => void; setTo: (v: string) => void }) {
@@ -113,7 +114,7 @@ export function SecretMessageComposer({ onCreated }: { onCreated: (secret: Creat
         setError(res.reason === "busy" ? "Too many links were created from here just now. Wait a few minutes and try again." : "The link could not be created. Your message is still here. Please try again.");
         return;
       }
-      onCreated({ id: sealed.id, link: `${window.location.origin}/s/${sealed.id}#${sealed.linkKey}`, expiresAt: res.expiresAt, ttlSeconds: ttl, viewSeconds: view, hasPassword: usePassword, revokeToken: sealed.revokeToken });
+      onCreated({ id: sealed.id, link: `${window.location.origin}/s/${sealed.id}#${sealed.linkKey}`, expiresAt: res.expiresAt, ttlSeconds: ttl, viewSeconds: view, hasPassword: usePassword, revokeToken: sealed.revokeToken, browserOnly: res.persistence === "browser" });
     } catch {
       setError("The link could not be created. Your message is still here. Please try again.");
     } finally {

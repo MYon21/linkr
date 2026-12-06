@@ -69,6 +69,7 @@ export function SecureLinkGenerated({ secret, onAnother }: { secret: CreatedSecr
         <li><Link2 /><div><strong>Single-use</strong><span>One reveal, then the link is empty{secret.hasPassword ? ". Password required" : ""}</span></div></li>
       </ul>
       {secret.hasPassword && <p className="ls-hint">Remember to send the password through a different channel than the link.</p>}
+      {secret.browserOnly && <p className="ls-hint">The server did not keep this secret. It can be opened in this browser only.</p>}
       <p className="ls-hint">Keep this screen open if you may want to cancel: the link and the cancel control are not saved anywhere and cannot be shown again.</p>
 
       {revoked === "yes" && <p className="ls-error" role="status">Link cancelled. The message was removed before anyone read it.</p>}
